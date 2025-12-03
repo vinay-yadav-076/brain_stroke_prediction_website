@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Stroke Detection</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+        <nav class="navbar">
+        <div class="logo">
+            <a href="https://imgs.search.brave.com/Bf4DasOjs1f_S_HFN16crLbw_A1db2ThZVP5miIbgTY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG41/LnZlY3RvcnN0b2Nr/LmNvbS9pLzEwMDB4/MTAwMC8xMy85OS9i/cmFpbi1zdHJva2Ut/aWNvbi1kZXNpZ24t/bG9nby12ZWN0b3It/MTk4MTEzOTkuanBn" target="_blank" rel="noopener noreferrer">
+                <img src="https://imgs.search.brave.com/Bf4DasOjs1f_S_HFN16crLbw_A1db2ThZVP5miIbgTY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG41/LnZlY3RvcnN0b2Nr/LmNvbS9pLzEwMDB4/MTAwMC8xMy85OS9i/cmFpbi1zdHJva2Ut/aWNvbi1kZXNpZ24t/bG9nby12ZWN0b3It/MTk4MTEzOTkuanBn" alt="Brain Stroke Logo" class="logo-img">
+            </a>
+            <span class="logo-text">brainStrokePrediction</span>
+        </div>
+        <ul>
+            <li><a onclick="openPage('home')">Home</a></li>
+
+
+
+            <li><a onclick="openPage('datainput')">Data Input</a></li>
+            <li><a onclick="openPage('prediction')">Prediction</a></li>
+    
+    </section>
+            <li><a onclick="openPage('dashboard')">Dashboard</a></li>
+            <li><a onclick="openPage('resources')">Resources</a></li>
+            <li><a onclick="openPage('about')">About</a></li>
+        </ul>
+    </nav>
+
+    
+    <section id="home" class="page active fade">
+        <h1 class="title">Brain Stroke Detection using Lifestyle Data</h1>
+        <p class="subtitle">Analyze lifestyle habits to detect the risk of brain stroke early.</p>
+    <button class="btn" style="margin-top:32px;" onclick="openPage('datainput')">Get Started</button>
+    </section>
+
+    <section id="datainput" class="page fade">
+      <main class="container">
+        <header class="hero">
+          <div class="hero-left">
+            <h1>Brain Stroke Prediction</h1>
+            <p class="lead">Predict stroke risk using lifestyle & clinical data. Fast — Confidential — Clinically styled UI.</p>
+          </div>
+        </header>
+
+        <form id="predictForm" class="form-card" method="POST" action="/" novalidate>
+          <h2>Enter patient information</h2>
+
+          <div class="grid">
+            <label class="field">
+              <span>Gender</span>
+              <select name="gender" required>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Age (years)</span>
+              <input name="age" type="number" min="0" max="120" step="1" placeholder="e.g., 45" required>
+            </label>
+
+            <label class="field">
+              <span>Hypertension</span>
+              <select name="hypertension" required>
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Heart disease</span>
+              <select name="heart_disease" required>
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Ever married</span>
+              <select name="ever_married" required>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Work type</span>
+              <select name="work_type" required>
+                <option>Government job</option>
+                <option>Private</option>
+                <option>Children</option>
+                <option>Never Worked</option>
+                <option>Self-employed</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Residence type</span>
+              <select name="residence_type" required>
+                <option value="Urban">Urban</option>
+                <option value="Rural">Rural</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Avg glucose level (mg/dL)</span>
+              <input name="avg_glucose_level" type="number" min="40" max="400" step="0.1" placeholder="e.g., 95.5" required>
+            </label>
+
+            <label class="field">
+              <span>BMI</span>
+              <input name="bmi" type="number" min="10" max="80" step="0.1" placeholder="e.g., 26.3" required>
+            </label>
+
+            <label class="field">
+              <span>Smoking status</span>
+              <select name="smoking_status" required>
+                <option value="never smoked">Never smoked</option>
+                <option value="formerly smoked">Formerly smoked</option>
+                <option value="smokes">Smokes</option>
+                <option value="unknown">Unknown</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button id="submitBtn" class="btn primary" type="submit">Predict Risk</button>
+            <button id="resetBtn" class="btn ghost" type="reset">Reset</button>
+          </div>
+
+          <p class="disclaimer">
+            <strong>Note:</strong> This tool is designed to help patients understand their possible stroke risk based on lifestyle and health information.
+          </p>
+        </form>
+
+        <footer class="footer">
+          <small>Built with care • Your Project — Brain Stroke Prediction</small>
+        </footer>
+      </main>
+    </section>
+
+    
+    <section id="prediction" class="page fade">
+        <main class="container">
+            <header class="hero small-hero">
+                <div class="hero-left">
+                    <h1>Prediction Result</h1>
+                    <p class="lead">Model output for the submitted profile</p>
+                </div>
+                <div class="hero-right"></div>
+            </header>
+
+            <section class="result-card">
+                <h2>Risk Assessment</h2>
+
+                <div id="resultBadge" class="result-badge">
+                    <h3 id="resultTitle"></h3>
+                    <p id="resultDescription"></p>
+                </div>
+
+                <div class="result-actions">
+                    <a class="btn primary" onclick="openPage('datainput')">Predict another</a>
+                    <a class="btn ghost" onclick="openPage('datainput')">Back</a>
+                </div>
+
+                <p class="disclaimer small">
+                    Reminder: according to stroke prediction consult a healthcare professional.
+                </p>
+            </section>
+
+            <footer class="footer">
+                <small>Model built with lifestyle features • Your Project</small>
+            </footer>
+        </main>
+    </section>
+
+    <section id="dashboard" class="page fade">
+      <main class="container dashboard-container">
+        <header class="hero small-hero">
+          <div class="hero-left">
+            <h1>Dashboard Insights</h1>
+            <p class="lead">Overview of stroke prediction analytics</p>
+          </div>
+          <div class="hero-right"></div>
+        </header>
+
+        <div class="dashboard-stats">
+          <div class="stat-card">
+            <div class="stat-icon">📊</div>
+            <div class="stat-content">
+              <h3>Total Predictions</h3>
+              <p class="stat-number">1,234</p>
+            </div>
+          </div>
+          <div class="stat-card high-risk">
+            <div class="stat-icon">⚠️</div>
+            <div class="stat-content">
+              <h3>High Risk Cases</h3>
+              <p class="stat-number">89</p>
+            </div>
+          </div>
+          <div class="stat-card low-risk">
+            <div class="stat-icon">✅</div>
+            <div class="stat-content">
+              <h3>Low Risk Cases</h3>
+              <p class="stat-number">1,145</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-chart">
+          <div class="chart-card">
+            <h2>Risk Distribution</h2>
+            <div class="chart-container">
+              <div class="bar-chart">
+                <div class="bar-item">
+                  <div class="bar-label">High</div>
+                  <div class="bar-wrapper">
+                    <div class="bar high-bar" style="width: 7.2%;"></div>
+                  </div>
+                  <div class="bar-value">89</div>
+                </div>
+                <div class="bar-item">
+                  <div class="bar-label">Medium</div>
+                  <div class="bar-wrapper">
+                    <div class="bar medium-bar" style="width: 15.3%;"></div>
+                  </div>
+                  <div class="bar-value">189</div>
+                </div>
+                <div class="bar-item">
+                  <div class="bar-label">Low</div>
+                  <div class="bar-wrapper">
+                    <div class="bar low-bar" style="width: 92.8%;"></div>
+                  </div>
+                  <div class="bar-value">1,145</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-table">
+          <div class="table-card">
+            <h2>Recent Predictions</h2>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Risk Level</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>2024-01-15</td>
+                    <td>45</td>
+                    <td>Male</td>
+                    <td><span class="risk-badge high">High</span></td>
+                    <td><span class="status-badge">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td>2024-01-14</td>
+                    <td>32</td>
+                    <td>Female</td>
+                    <td><span class="risk-badge low">Low</span></td>
+                    <td><span class="status-badge">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td>2024-01-13</td>
+                    <td>58</td>
+                    <td>Male</td>
+                    <td><span class="risk-badge medium">Medium</span></td>
+                    <td><span class="status-badge">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td>2024-01-12</td>
+                    <td>29</td>
+                    <td>Female</td>
+                    <td><span class="risk-badge low">Low</span></td>
+                    <td><span class="status-badge">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td>2024-01-11</td>
+                    <td>67</td>
+                    <td>Male</td>
+                    <td><span class="risk-badge high">High</span></td>
+                    <td><span class="status-badge">Active</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <section id="resources" class="page fade">
+      <main class="container resources-container">
+        <header class="hero small-hero">
+          <div class="hero-left">
+            <h1>Useful Health Resources</h1>
+            <p class="lead">Educational materials and guidelines</p>
+          </div>
+          <div class="hero-right"></div>
+        </header>
+
+        <div class="resources-grid">
+          <div class="resource-card">
+            <div class="resource-icon">📋</div>
+            <h3>WHO Stroke Prevention Guidelines</h3>
+            <p class="resource-description">Comprehensive guidelines from World Health Organization on stroke prevention strategies</p>
+            <a href="#" class="btn primary resource-btn" onclick="openPDFInSection(event, 'MNG_D1_1. Clinical guideline of Acute Stroke .pdf'); return false;">View Resource</a>
+          </div>
+
+          <div class="resource-card">
+            <div class="resource-icon">📄</div>
+            <h3>Neurology Research Papers</h3>
+            <p class="resource-description">Latest research findings and studies in neurology and stroke prevention</p>
+            <a href="#" class="btn primary resource-btn">View Resource</a>
+          </div>
+
+          <div class="resource-card">
+            <div class="resource-icon">💪</div>
+            <h3>Healthy Diet & Workout Chart</h3>
+            <p class="resource-description">Diet plans and exercise routines to reduce stroke risk</p>
+            <a href="#" class="btn primary resource-btn">View Resource</a>
+          </div>
+        </div>
+
+        <div id="pdf-viewer-container" class="pdf-viewer-container" style="display: none;">
+          <button class="pdf-close-btn" onclick="closePDFViewer()" title="Close">×</button>
+          <div class="pdf-content-wrapper">
+            <iframe id="pdf-viewer" class="pdf-viewer" src=""></iframe>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <section id="about" class="page fade">
+        <h1 class="title">About This Project</h1>
+        <p class="about-text">
+            The <strong>Brain Stroke Prediction Using Lifestyle Data</strong> project is an
+            innovative health-assessment system designed to estimate an individual's
+            stroke risk based on everyday lifestyle habits. Unlike traditional
+            medical evaluations that require clinical tests, this system uses
+            accessible information such as age, physical activity, stress levels,
+            smoking habits, diet patterns, hypertension, and other personal health
+            indicators.
+        </p>
+
+        <p class="about-text">
+            By combining data-driven logic with intelligent prediction techniques,
+            this project provides an <strong>early-warning tool</strong> that helps users recognize
+            potential risks before severe symptoms appear. It empowers individuals to
+            take preventive actions, consult healthcare professionals early, and make
+            informed lifestyle decisions that support long-term well-being.
+        </p>
+
+        <p class="about-text">
+            The system also includes a clean dashboard, educational resources, and 
+            interactive components that make health awareness more accessible. While
+            it is not intended to replace medical diagnosis, it serves as a powerful
+            guide for improving personal health awareness and promoting
+            <strong>stroke-preventive living</strong>.
+        </p>
+    </section>
+
+<script src="script.js"></script>
+</body>
+</html>
